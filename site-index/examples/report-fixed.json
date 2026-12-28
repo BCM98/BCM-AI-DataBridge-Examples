@@ -1,0 +1,89 @@
+{
+  "app": "site-index",
+  "dataset_delivery": {
+    "available_item_rows": 5,
+    "complete_report_key": "REPORT",
+    "dataset_rows_planned": 6,
+    "mode": "full"
+  },
+  "input_bytes_canonical": 816,
+  "input_sha256": "aec0f0a69e4aae86c9032f2509a37fcc0d2695a9f25bec366d063f7f86b79bfc",
+  "limits": {
+    "max_input_bytes": 1048576,
+    "max_output_bytes": 4194304,
+    "paid_external_api_calls": 0
+  },
+  "result": {
+    "app": "site-index",
+    "edges": [
+      {
+        "from": 0,
+        "occurrences": 1,
+        "to": 1
+      },
+      {
+        "from": 1,
+        "occurrences": 1,
+        "to": 0
+      }
+    ],
+    "entry_node": 0,
+    "findings": [],
+    "nodes": [
+      {
+        "clicks_from_entry_in_sample": 0,
+        "distinct_inbound_snapshots": 1,
+        "id": 0,
+        "listed": true,
+        "scope": "internal",
+        "sitemap_sources": [
+          2
+        ],
+        "snapshot": true,
+        "url": "https://studio.example/"
+      },
+      {
+        "clicks_from_entry_in_sample": 1,
+        "distinct_inbound_snapshots": 1,
+        "id": 1,
+        "listed": true,
+        "scope": "internal",
+        "sitemap_sources": [
+          2
+        ],
+        "snapshot": true,
+        "url": "https://studio.example/launch"
+      },
+      {
+        "clicks_from_entry_in_sample": null,
+        "distinct_inbound_snapshots": 0,
+        "id": 2,
+        "listed": false,
+        "scope": "internal",
+        "sitemap_kind": "urlset",
+        "snapshot": false,
+        "url": "https://studio.example/sitemap.xml"
+      }
+    ],
+    "scope": "supplied_snapshots_only",
+    "summary": {
+      "findings": 0,
+      "http_errors_on_declared_targets": 0,
+      "http_errors_on_linked_targets": 0,
+      "input_bytes": 816,
+      "linked_targets_without_http_observation": 2,
+      "pages": 2,
+      "references_examined": 4,
+      "sitemap_pages_declaring_noindex_in_head": 0,
+      "sitemaps": 1,
+      "supplied_urlsets": 1,
+      "unique_edges": 2,
+      "unique_nodes": 3,
+      "unreachable_snapshots_from_supplied_entry": 0
+    },
+    "version": "0.5.0"
+  },
+  "schema_version": 1,
+  "source_data_untrusted": true,
+  "status": "ok"
+}

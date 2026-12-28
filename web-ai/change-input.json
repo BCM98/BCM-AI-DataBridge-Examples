@@ -1,0 +1,26 @@
+{
+  "data_authorized": true,
+  "retrieval_mode": "changes",
+  "chunk_chars": 512,
+  "include_outline": true,
+  "pages": [
+    {
+      "url": "https://docs.example.org/help/returns",
+      "html": "<html><head><title>Returns FAQ</title></head><body><nav>Sale | Login | Wishlist</nav><main><h1>Returns</h1><p>Unopened items can be returned within 30 days.</p></main><footer>Join our newsletter</footer></body></html>"
+    }
+  ],
+  "baseline_manifest": {
+    "chunk_chars": 512,
+    "pages": [
+      {
+        "chunk_hashes": [
+          "bdd34f353a856325ea7d05b406ace1be31a36653cb18ac178445a332f4f1fde6"
+        ],
+        "semantic_sha256": "deabf4a9e2eda5ce3f118b1dde5670d8415556cfc79d4fbc27126edb5c79844d",
+        "source_sha256": "2e9ab8f633d99f07e99f2ff6b73fd5be079066cf2aa7290e91ed77d5a7914c4e",
+        "url": "https://docs.example.org/help/returns"
+      }
+    ],
+    "version": "bcm-web-rag-v1"
+  }
+}

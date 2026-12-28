@@ -1,0 +1,135 @@
+{
+  "app": "product-offer",
+  "dataset_delivery": {
+    "available_item_rows": 1,
+    "complete_report_key": "REPORT",
+    "dataset_rows_planned": 2,
+    "mode": "full"
+  },
+  "input_bytes_canonical": 1029,
+  "input_sha256": "66dc1de1af26095b5e9841bcb0a4238e384e8c49afbb6292ffa8d0a4d80677ca",
+  "limits": {
+    "max_input_bytes": 1048576,
+    "max_output_bytes": 4194304,
+    "paid_external_api_calls": 0
+  },
+  "result": {
+    "evidence_columns": [
+      "source_table_index",
+      "product_path",
+      "offer_path"
+    ],
+    "issues": [],
+    "output_mode": "agent",
+    "rows": [
+      {
+        "alert_reasons": [
+          "price_decrease"
+        ],
+        "availability": "InStock",
+        "currency": "VND",
+        "evidence": [
+          [
+            0,
+            "script[0]#",
+            "script[0]#/offers"
+          ]
+        ],
+        "name": "Lotus coffee, 250 g",
+        "offer_id": "#retail",
+        "price": "85000",
+        "price_change": {
+          "baseline_evidence": {
+            "offer_path": "script[0]#/offers",
+            "price_path": "script[0]#/offers/price",
+            "product_path": "script[0]#",
+            "snapshot_sha256": "d3036a8a588607e4dc226e08d4c1105e5dd4805badcc36d0f8ceed4dd299f530",
+            "url": "https://merchant.example/coffee/lotus-250"
+          },
+          "baseline_price": "100000",
+          "currency": "VND",
+          "current_price": "85000",
+          "current_price_path": "script[0]#/offers/price",
+          "declared_availability": {
+            "baseline": "InStock",
+            "current": "InStock",
+            "status": "unchanged"
+          },
+          "delta_amount": "-15000",
+          "direction": "decrease",
+          "percent_change": "-15.00",
+          "status": "comparable"
+        },
+        "promotion": {
+          "automatic_action": false,
+          "currency": "VND",
+          "decision": "consider_promotion",
+          "estimated_contribution_margin_pct": "15.22",
+          "estimated_unit_contribution": "13550",
+          "min_price_at_step": "89000",
+          "own_reduction_amount": "10000",
+          "reason": "margin_floor_limits_match",
+          "rule_index": 0,
+          "suggested_price": "89000"
+        },
+        "sku": "LOTUS-250",
+        "type": "Offer"
+      }
+    ],
+    "source_table": [
+      {
+        "snapshot_sha256": "3ae26c9e7a6ea0d96ff87dadf66027ee4c9d05ec72178b80ed9671481a9ac1a2",
+        "url": "https://merchant.example/coffee/lotus-250"
+      }
+    ],
+    "status": "ok",
+    "summary": {
+      "comparison": {
+        "baseline_issue_counts": {},
+        "baseline_pages": 1,
+        "baseline_rows": 1,
+        "basis": "caller_ordered_declared_prices_not_checkout_or_discount",
+        "comparable": 1,
+        "declared_availability": {
+          "unchanged": 1
+        },
+        "directions": {
+          "decrease": 1
+        },
+        "not_comparable": 0,
+        "reason_counts": {}
+      },
+      "issue_counts": {},
+      "issues_total": 0,
+      "monitor": {
+        "changes_only": true,
+        "min_price_change_pct": "5",
+        "observed_rows": 1,
+        "omitted_rows": 0,
+        "price_alerts_and_stock_events": {
+          "price_decrease": 1
+        },
+        "returned_rows": 1,
+        "status": "compared"
+      },
+      "pages": 1,
+      "promotions": {
+        "automatic_action": false,
+        "basis": "merchant_scenario_not_checkout_or_demand_forecast",
+        "decisions_before_filter": {
+          "consider_promotion": 1
+        },
+        "rule_count": 1,
+        "unmatched_rule_count": 0,
+        "unmatched_rule_indices": []
+      },
+      "review_rows": 0,
+      "unique_rows": 1,
+      "valid_json_ld_scripts": 1
+    },
+    "version": "1.0"
+  },
+  "schema_version": 1,
+  "source_data_untrusted": true,
+  "status": "ok"
+}

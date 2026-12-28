@@ -1,0 +1,12 @@
+{
+  "data_authorized": true,
+  "retrieval_mode": "rag",
+  "chunk_chars": 512,
+  "include_outline": true,
+  "pages": [
+    {
+      "url": "https://docs.example.org/help/returns",
+      "html": "<html><head><title>Returns FAQ</title></head><body><nav>Sale | Login | Wishlist</nav><main><h1>Returns</h1><p>Unopened items can be returned within 14 days.</p></main><footer>Join our newsletter</footer></body></html>"
+    }
+  ]
+}

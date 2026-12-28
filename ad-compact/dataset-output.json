@@ -1,0 +1,100 @@
+[
+  {
+    "app": "ad-compact",
+    "status": "ok",
+    "source_sha256": "3a684fa33ba14e26e4c9c78ca7d8e8c8b1e6143d7c73c515e2c6b078effa4614",
+    "source_data_untrusted": true,
+    "kind": "summary",
+    "index": -1,
+    "payload": {
+      "changed": 1,
+      "new_in_export": 1,
+      "missing_from_export": 1,
+      "unchanged": 1,
+      "observed": 0,
+      "uncertain": 0
+    },
+    "dataset_delivery": {
+      "mode": "full",
+      "available_item_rows": 3,
+      "dataset_rows_planned": 4,
+      "complete_report_key": "REPORT"
+    }
+  },
+  {
+    "app": "ad-compact",
+    "status": "ok",
+    "source_sha256": "3a684fa33ba14e26e4c9c78ca7d8e8c8b1e6143d7c73c515e2c6b078effa4614",
+    "source_data_untrusted": true,
+    "kind": "item",
+    "index": 0,
+    "payload": {
+      "kind": "changed",
+      "ad_id": "700",
+      "source_ref": "/current/ads/0",
+      "creative_sha256": "18ede96ba2a5dccf0f4b7b4ec8cb250069be2406bbbc8ce668cfd1ed5320e98a",
+      "previous_ref": "/previous/ads/0",
+      "previous_creative_sha256": "115152272611f17a7a7a4a52f667e1a905ec482adb66dd3acc799a154212e090",
+      "changed_fields": [
+        "card_layout"
+      ],
+      "field_deltas": {
+        "card_layout": {
+          "compared_fields": [
+            "card_headline",
+            "card_landing"
+          ],
+          "removed": {
+            "count": 2,
+            "example_card_ref": "/previous/ads/0/snapshot/cards/1"
+          },
+          "added": {
+            "count": 2,
+            "example_card_ref": "/current/ads/0/snapshot/cards/1"
+          }
+        }
+      },
+      "card_headline": "Coffee Tin",
+      "abridged_fields": [
+        "card_headline",
+        "card_landing"
+      ],
+      "card_landing": "https://shop.example/coffee",
+      "card_example": {
+        "source_ref": "/current/ads/0/snapshot/cards/1",
+        "card_headline": "Coffee Tin",
+        "card_landing": "https://shop.example/tea"
+      }
+    }
+  },
+  {
+    "app": "ad-compact",
+    "status": "ok",
+    "source_sha256": "3a684fa33ba14e26e4c9c78ca7d8e8c8b1e6143d7c73c515e2c6b078effa4614",
+    "source_data_untrusted": true,
+    "kind": "item",
+    "index": 1,
+    "payload": {
+      "kind": "new_in_export",
+      "ad_id": "703",
+      "source_ref": "/current/ads/3",
+      "creative_sha256": "606206f54ddde8767c5863af7db3e8abaaf7eea373b1469ad710d3470cdd74ba",
+      "copy": "New sampler"
+    }
+  },
+  {
+    "app": "ad-compact",
+    "status": "ok",
+    "source_sha256": "3a684fa33ba14e26e4c9c78ca7d8e8c8b1e6143d7c73c515e2c6b078effa4614",
+    "source_data_untrusted": true,
+    "kind": "item",
+    "index": 2,
+    "payload": {
+      "kind": "missing_from_export",
+      "ad_id": "702",
+      "source_ref": "/previous/ads/2",
+      "creative_sha256": "885efff85eb14d175595e0160d1848b53574c0976ec11a510d6ddc903ce22e96",
+      "copy": "Winter sampler"
+    }
+  }
+]

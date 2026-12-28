@@ -1,0 +1,57 @@
+{
+  "name": "BCM | Compare two product price snapshots",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "name": "Manual start",
+      "id": "e647ed2c-eb34-5aa4-91c6-96d4b558649d"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/bcm98~bcm-product-offer/run-sync?outputRecordKey=REPORT&build=0.6.1&timeout=60&memory=256&restartOnError=false",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"data_authorized\": true,\n  \"pages\": [\n    {\n      \"url\": \"https://merchant.example/coffee/lotus-250\",\n      \"json_ld\": \"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Product\\\",\\\"sku\\\":\\\"LOTUS-250\\\",\\\"name\\\":\\\"Lotus coffee, 250 g\\\",\\\"offers\\\":{\\\"@type\\\":\\\"Offer\\\",\\\"@id\\\":\\\"#retail\\\",\\\"price\\\":\\\"85000\\\",\\\"priceCurrency\\\":\\\"VND\\\",\\\"availability\\\":\\\"https://schema.org/InStock\\\"}}\"\n    }\n  ],\n  \"baseline_pages\": [\n    {\n      \"url\": \"https://merchant.example/coffee/lotus-250\",\n      \"json_ld\": \"{\\\"@context\\\":\\\"https://schema.org\\\",\\\"@type\\\":\\\"Product\\\",\\\"sku\\\":\\\"LOTUS-250\\\",\\\"name\\\":\\\"Lotus coffee, 250 g\\\",\\\"offers\\\":{\\\"@type\\\":\\\"Offer\\\",\\\"@id\\\":\\\"#retail\\\",\\\"price\\\":\\\"100000\\\",\\\"priceCurrency\\\":\\\"VND\\\",\\\"availability\\\":\\\"https://schema.org/InStock\\\"}}\"\n    }\n  ],\n  \"changes_only\": true,\n  \"alert_min_percent\": \"5\",\n  \"output_mode\": \"agent\",\n  \"promotion_rules\": [\n    {\n      \"source_url\": \"https://merchant.example/coffee/lotus-250\",\n      \"sku\": \"LOTUS-250\",\n      \"offer_id\": \"#retail\",\n      \"currency\": \"VND\",\n      \"own_price\": \"99000\",\n      \"unit_cost\": \"70000\",\n      \"flat_fee\": \"1000\",\n      \"fee_percent\": \"5\",\n      \"min_margin_percent\": \"15\",\n      \"price_step\": \"1000\"\n    }\n  ]\n}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "name": "Compare authorized offers",
+      "id": "6f44d5cb-fb14-5b4f-8e96-5a5b56948aaf",
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Manual start": {
+      "main": [
+        [
+          {
+            "node": "Compare authorized offers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

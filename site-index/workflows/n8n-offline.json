@@ -1,0 +1,46 @@
+{
+  "name": "BCM | Explore two release findings (offline)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "61386769-c597-528c-974b-b00fa10edb4f",
+      "name": "Manual only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Static output of the bundled offline fixture. No HTTP or credentials.\nconst rows = [{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"summary\",\"index\":-1,\"payload\":{\"findings\":2,\"http_errors_on_declared_targets\":0,\"http_errors_on_linked_targets\":1,\"input_bytes\":1015,\"linked_targets_without_http_observation\":2,\"pages\":2,\"references_examined\":5,\"sitemap_pages_declaring_noindex_in_head\":1,\"sitemaps\":1,\"supplied_urlsets\":1,\"unique_edges\":3,\"unique_nodes\":4,\"unreachable_snapshots_from_supplied_entry\":0},\"dataset_delivery\":{\"available_item_rows\":9,\"complete_report_key\":\"REPORT\",\"dataset_rows_planned\":10,\"mode\":\"full\"}},{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"item\",\"index\":0,\"payload\":{\"record_type\":\"nodes\",\"record\":{\"clicks_from_entry_in_sample\":0,\"distinct_inbound_snapshots\":1,\"id\":0,\"listed\":true,\"scope\":\"internal\",\"sitemap_sources\":[3],\"snapshot\":true,\"url\":\"https://studio.example/\"}}},{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"item\",\"index\":1,\"payload\":{\"record_type\":\"nodes\",\"record\":{\"clicks_from_entry_in_sample\":1,\"distinct_inbound_snapshots\":1,\"general_robots_noindex_in_head\":true,\"id\":1,\"listed\":true,\"scope\":\"internal\",\"sitemap_sources\":[3],\"snapshot\":true,\"url\":\"https://studio.example/launch\"}}},{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"item\",\"index\":2,\"payload\":{\"record_type\":\"nodes\",\"record\":{\"clicks_from_entry_in_sample\":1,\"distinct_inbound_snapshots\":1,\"id\":2,\"listed\":false,\"scope\":\"internal\",\"snapshot\":false,\"supplied_status\":{\"http_status\":410,\"verified_at\":\"2026-12-01T09:00:00Z\"},\"url\":\"https://studio.example/retired\"}}},{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"item\",\"index\":3,\"payload\":{\"record_type\":\"nodes\",\"record\":{\"clicks_from_entry_in_sample\":null,\"distinct_inbound_snapshots\":0,\"id\":3,\"listed\":false,\"scope\":\"internal\",\"sitemap_kind\":\"urlset\",\"snapshot\":false,\"url\":\"https://studio.example/sitemap.xml\"}}},{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"item\",\"index\":4,\"payload\":{\"record_type\":\"edges\",\"record\":{\"from\":0,\"occurrences\":1,\"to\":1}}},{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"item\",\"index\":5,\"payload\":{\"record_type\":\"edges\",\"record\":{\"from\":0,\"occurrences\":1,\"to\":2}}},{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"item\",\"index\":6,\"payload\":{\"record_type\":\"edges\",\"record\":{\"from\":1,\"occurrences\":1,\"to\":0}}},{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"item\",\"index\":7,\"payload\":{\"record_type\":\"findings\",\"record\":{\"node\":1,\"type\":\"sitemap_page_declares_noindex_in_head\",\"urlset_sources\":[3]}}},{\"app\":\"site-index\",\"status\":\"ok\",\"source_sha256\":\"0a0132b49fc0d7d38ee76871cf2878e07b91cbf860248c3bc279394304951709\",\"source_data_untrusted\":true,\"kind\":\"item\",\"index\":8,\"payload\":{\"record_type\":\"findings\",\"record\":{\"http_status\":410,\"link_occurrences\":1,\"node\":2,\"referring_pages\":[0],\"type\":\"supplied_http_error_for_link_target\",\"verified_at\":\"2026-12-01T09:00:00Z\"}}}];\nconst nodes = new Map(rows.filter(x => x.payload?.record_type === \"nodes\").map(x => [x.payload.record.id, x.payload.record.url]));\nreturn rows.filter(x => x.payload?.record_type === \"findings\").map(x => ({json:{finding:x.payload.record.type, url:nodes.get(x.payload.record.node)}}));"
+      },
+      "id": "ab5072dd-28b0-5f58-b73f-2216474ed977",
+      "name": "Read saved findings (offline)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual only": {
+      "main": [
+        [
+          {
+            "node": "Read saved findings (offline)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

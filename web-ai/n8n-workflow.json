@@ -1,0 +1,82 @@
+{
+  "name": "BCM • HTML snapshot to cited RAG chunks",
+  "nodes": [
+    {
+      "id": "c088a30b-b7dc-4fab-aa37-e412f465de3e",
+      "name": "Manual test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "c138f937-d2d4-4938-ab29-f1d79c086b05",
+      "name": "Read your FAQ snapshot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/bcm98~bcm-web-ai/run-sync?outputRecordKey=REPORT&timeout=60&memory=256&maxTotalChargeUsd=0.10&restartOnError=false",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"data_authorized\": true, \"retrieval_mode\": \"rag\", \"chunk_chars\": 512, \"include_outline\": true, \"pages\": [{\"url\": \"https://docs.example.org/help/returns\", \"html\": \"<html><head><title>Returns FAQ</title></head><body><nav>Sale | Login | Wishlist</nav><main><h1>Returns</h1><p>Unopened items can be returned within 14 days.</p></main><footer>Join our newsletter</footer></body></html>\"}]}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "retryOnFail": false
+    },
+    {
+      "id": "f9d3d572-590d-4486-a62a-4647e3627165",
+      "name": "Extract cited text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const report = $input.first().json; if (report.app !== 'web-ai' || report.status !== 'ok' || !Array.isArray(report.result?.items)) {throw new Error('Report not ok; inspect run before retrying.');} return report.result.items.flatMap(p => p.chunks.filter(c => typeof c.text === 'string').map(c => ({json:{source:p.url,source_hash:p.source_sha256,text:c.text,chunk_hash:c.sha256,source_start:c.source_start,source_end:c.source_end}})));"
+      }
+    }
+  ],
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Read your FAQ snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read your FAQ snapshot": {
+      "main": [
+        [
+          {
+            "node": "Extract cited text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {}
+}

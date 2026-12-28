@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "product-offer": {
+      "url": "https://mcp.apify.com?tools=bcm98/bcm-product-offer,storage"
+    }
+  }
+}

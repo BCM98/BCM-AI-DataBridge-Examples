@@ -1,0 +1,58 @@
+{
+  "name": "BCM • Convert an authorized FAQ snapshot to RAG chunks",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendDataAPIKeyAuth",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/actors/bcm98~bcm-web-ai/run-sync?outputRecordKey=REPORT&timeout=60&memory=256&maxTotalChargeUsd=0.10&restartOnError=false",
+        "method": "post",
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\"data_authorized\": true, \"retrieval_mode\": \"rag\", \"chunk_chars\": 512, \"include_outline\": true, \"pages\": [{\"url\": \"https://docs.example.org/help/returns\", \"html\": \"<html><head><title>Returns FAQ</title></head><body><nav>Sale | Login | Wishlist</nav><main><h1>Returns</h1><p>Unopened items can be returned within 14 days.</p></main><footer>Join our newsletter</footer></body></html>\"}]}",
+        "headers": [],
+        "qs": [],
+        "parseResponse": true,
+        "timeout": "90",
+        "followRedirect": false,
+        "followAllRedirects": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "useMtls": false,
+        "gzip": true,
+        "serializeUrl": false,
+        "useQuerystring": false,
+        "ca": ""
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Convert FAQ: inspect data.result.items"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 1,
+      "autoCommit": true,
+      "sequential": false,
+      "slots": null,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

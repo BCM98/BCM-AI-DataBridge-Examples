@@ -1,0 +1,81 @@
+{
+  "data_authorized": true,
+  "advertiser_id": "4200",
+  "changes_only": true,
+  "previous": {
+    "scope_id": "4200|VN|feed|all",
+    "captured_at": "2026-12-01T09:00:00+07:00",
+    "complete": true,
+    "ads": [
+      {
+        "page_id": "4200",
+        "ad_archive_id": "700",
+        "snapshot": {
+          "cards": [
+            {
+              "title": "Tea Tin",
+              "linkUrl": "https://shop.example/tea"
+            },
+            {
+              "title": "Coffee Tin",
+              "linkUrl": "https://shop.example/coffee"
+            }
+          ]
+        }
+      },
+      {
+        "page_id": "4200",
+        "ad_archive_id": "701",
+        "copy": "Orders ship Monday"
+      },
+      {
+        "page_id": "4200",
+        "ad_archive_id": "702",
+        "copy": "Winter sampler"
+      }
+    ]
+  },
+  "current": {
+    "scope_id": "4200|VN|feed|all",
+    "captured_at": "2026-12-08T09:00:00+07:00",
+    "complete": true,
+    "ads": [
+      {
+        "page_id": "4200",
+        "ad_archive_id": "700",
+        "snapshot": {
+          "cards": [
+            {
+              "title": "Tea Tin",
+              "linkUrl": "https://shop.example/coffee"
+            },
+            {
+              "title": "Coffee Tin",
+              "linkUrl": "https://shop.example/tea"
+            }
+          ]
+        }
+      },
+      {
+        "page_id": "4200",
+        "ad_archive_id": "701",
+        "copy": "Orders ship Monday"
+      },
+      {
+        "page_id": "4200",
+        "ad_archive_id": "701",
+        "copy": "Orders   ship Monday"
+      },
+      {
+        "page_id": "4200",
+        "ad_archive_id": "703",
+        "copy": "New sampler"
+      },
+      {
+        "page_id": "42009",
+        "ad_archive_id": "900",
+        "copy": "Unrelated"
+      }
+    ]
+  }
+}

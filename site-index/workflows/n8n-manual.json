@@ -1,0 +1,56 @@
+{
+  "name": "BCM | Audit a release snapshot (manual, opt-in cost)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "61386769-c597-528c-974b-b00fa10edb4f",
+      "name": "Manual only",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/bcm98~bcm-site-index/run-sync-get-dataset-items?timeout=60&memory=256",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"data_authorized\":true,\"site_url\":\"https://studio.example/\",\"pages\":[{\"url\":\"https://studio.example/\",\"html\":\"<!doctype html><html><head><title>Lumen Studio | /</title><meta name=\\\"description\\\" content=\\\"A fictional release preview.\\\"></head><body><h1>Release preview</h1><a href=\\\"/launch\\\">Launch page</a><a href=\\\"/retired\\\">Old collection</a></body></html>\"},{\"url\":\"https://studio.example/launch\",\"html\":\"<!doctype html><html><head><title>Lumen Studio | /launch</title><meta name=\\\"description\\\" content=\\\"A fictional release preview.\\\"><meta name=\\\"robots\\\" content=\\\"noindex\\\"></head><body><h1>Release preview</h1><a href=\\\"/\\\">Home</a></body></html>\"}],\"sitemaps\":[{\"url\":\"https://studio.example/sitemap.xml\",\"xml\":\"<urlset xmlns=\\\"http://www.sitemaps.org/schemas/sitemap/0.9\\\"><url><loc>https://studio.example/</loc></url><url><loc>https://studio.example/launch</loc></url></urlset>\"}],\"verified_statuses\":[{\"url\":\"https://studio.example/retired\",\"http_status\":410,\"verified_at\":\"2026-12-01T09:00:00Z\"}]}",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "fded8e05-2fc7-5d69-84b5-46e40f5b72b2",
+      "name": "Audit two page snapshots",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "retryOnFail": false
+    }
+  ],
+  "connections": {
+    "Manual only": {
+      "main": [
+        [
+          {
+            "node": "Audit two page snapshots",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

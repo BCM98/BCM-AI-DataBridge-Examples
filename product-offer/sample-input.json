@@ -1,0 +1,32 @@
+{
+  "data_authorized": true,
+  "pages": [
+    {
+      "url": "https://merchant.example/coffee/lotus-250",
+      "json_ld": "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"sku\":\"LOTUS-250\",\"name\":\"Lotus coffee, 250 g\",\"offers\":{\"@type\":\"Offer\",\"@id\":\"#retail\",\"price\":\"85000\",\"priceCurrency\":\"VND\",\"availability\":\"https://schema.org/InStock\"}}"
+    }
+  ],
+  "baseline_pages": [
+    {
+      "url": "https://merchant.example/coffee/lotus-250",
+      "json_ld": "{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"sku\":\"LOTUS-250\",\"name\":\"Lotus coffee, 250 g\",\"offers\":{\"@type\":\"Offer\",\"@id\":\"#retail\",\"price\":\"100000\",\"priceCurrency\":\"VND\",\"availability\":\"https://schema.org/InStock\"}}"
+    }
+  ],
+  "changes_only": true,
+  "alert_min_percent": "5",
+  "output_mode": "agent",
+  "promotion_rules": [
+    {
+      "source_url": "https://merchant.example/coffee/lotus-250",
+      "sku": "LOTUS-250",
+      "offer_id": "#retail",
+      "currency": "VND",
+      "own_price": "99000",
+      "unit_cost": "70000",
+      "flat_fee": "1000",
+      "fee_percent": "5",
+      "min_margin_percent": "15",
+      "price_step": "1000"
+    }
+  ]
+}

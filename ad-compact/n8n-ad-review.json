@@ -1,0 +1,102 @@
+{
+  "name": "BCM | Review ad creative changes",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "id": "aa0c21e1-ed9d-5991-b227-05749379c5f0",
+      "name": "Run manually",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "5ba835e6-c235-5c65-a2ce-deae3ba2ac2b",
+      "name": "Compare authorized ad exports",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        270,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/actors/bcm98~bcm-ad-compact/run-sync-get-dataset-items",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "timeout",
+              "value": "60"
+            },
+            {
+              "name": "memory",
+              "value": "256"
+            },
+            {
+              "name": "maxTotalChargeUsd",
+              "value": "0.001"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"data_authorized\": true,\n  \"advertiser_id\": \"4200\",\n  \"changes_only\": true,\n  \"previous\": {\n    \"scope_id\": \"4200|VN|feed|all\",\n    \"captured_at\": \"2026-12-01T09:00:00+07:00\",\n    \"complete\": true,\n    \"ads\": [\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"700\",\n        \"snapshot\": {\n          \"cards\": [\n            {\n              \"title\": \"Tea Tin\",\n              \"linkUrl\": \"https://shop.example/tea\"\n            },\n            {\n              \"title\": \"Coffee Tin\",\n              \"linkUrl\": \"https://shop.example/coffee\"\n            }\n          ]\n        }\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"701\",\n        \"copy\": \"Orders ship Monday\"\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"702\",\n        \"copy\": \"Winter sampler\"\n      }\n    ]\n  },\n  \"current\": {\n    \"scope_id\": \"4200|VN|feed|all\",\n    \"captured_at\": \"2026-12-08T09:00:00+07:00\",\n    \"complete\": true,\n    \"ads\": [\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"700\",\n        \"snapshot\": {\n          \"cards\": [\n            {\n              \"title\": \"Tea Tin\",\n              \"linkUrl\": \"https://shop.example/coffee\"\n            },\n            {\n              \"title\": \"Coffee Tin\",\n              \"linkUrl\": \"https://shop.example/tea\"\n            }\n          ]\n        }\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"701\",\n        \"copy\": \"Orders ship Monday\"\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"701\",\n        \"copy\": \"Orders   ship Monday\"\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"703\",\n        \"copy\": \"New sampler\"\n      },\n      {\n        \"page_id\": \"42009\",\n        \"ad_archive_id\": \"900\",\n        \"copy\": \"Unrelated\"\n      }\n    ]\n  }\n}",
+        "options": {
+          "timeout": 90000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "retryOnFail": false
+    },
+    {
+      "id": "a29c512b-ca60-5271-936a-6f2a8411a909",
+      "name": "Review changed ad evidence",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        550,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const rows = $input.all().flatMap(({json:r}) => Array.isArray(r) ? r : [r]);\nconst summary = rows.find(r => r.kind === 'summary');\nif (!summary || summary.status !== 'ok') throw new Error('No comparable report; inspect this run before using the data.');\nreturn rows.filter(r => r.kind === 'item' && r.payload.kind === 'changed').map(({payload:p}) => ({json: {ad_id:p.ad_id,changed_fields:p.changed_fields,current:p.source_ref,previous:p.previous_ref}}));"
+      }
+    }
+  ],
+  "connections": {
+    "Run manually": {
+      "main": [
+        [
+          {
+            "node": "Compare authorized ad exports",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare authorized ad exports": {
+      "main": [
+        [
+          {
+            "node": "Review changed ad evidence",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

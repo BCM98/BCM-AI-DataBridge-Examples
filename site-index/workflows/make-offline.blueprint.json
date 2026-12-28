@@ -1,0 +1,32 @@
+{
+  "name": "BCM | Inspect release-audit findings (offline preview)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "json:ParseJSON",
+      "version": 1,
+      "parameters": {
+        "type": ""
+      },
+      "mapper": {
+        "json": "{\"mode\":\"offline replay of two synthetic snapshots\",\"findings\":[{\"issue\":\"sitemap_page_declares_noindex_in_head\",\"url\":\"https://studio.example/launch\"},{\"issue\":\"supplied_http_error_for_link_target\",\"url\":\"https://studio.example/retired\"}]}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Read saved audit (no network)"
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 1,
+      "autoCommit": true,
+      "sequential": false
+    }
+  }
+}

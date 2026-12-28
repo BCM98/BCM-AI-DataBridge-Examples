@@ -1,0 +1,74 @@
+{
+  "name": "BCM / Compare two authorized ad exports",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendDataAPIKeyAuth",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://api.apify.com/v2/actors/bcm98~bcm-ad-compact/run-sync-get-dataset-items",
+        "serializeUrl": false,
+        "method": "post",
+        "headers": [],
+        "qs": [
+          {
+            "name": "timeout",
+            "value": "60"
+          },
+          {
+            "name": "memory",
+            "value": "256"
+          },
+          {
+            "name": "maxTotalChargeUsd",
+            "value": "0.001"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"data_authorized\": true,\n  \"advertiser_id\": \"4200\",\n  \"changes_only\": true,\n  \"previous\": {\n    \"scope_id\": \"4200|VN|feed|all\",\n    \"captured_at\": \"2026-12-01T09:00:00+07:00\",\n    \"complete\": true,\n    \"ads\": [\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"700\",\n        \"snapshot\": {\n          \"cards\": [\n            {\n              \"title\": \"Tea Tin\",\n              \"linkUrl\": \"https://shop.example/tea\"\n            },\n            {\n              \"title\": \"Coffee Tin\",\n              \"linkUrl\": \"https://shop.example/coffee\"\n            }\n          ]\n        }\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"701\",\n        \"copy\": \"Orders ship Monday\"\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"702\",\n        \"copy\": \"Winter sampler\"\n      }\n    ]\n  },\n  \"current\": {\n    \"scope_id\": \"4200|VN|feed|all\",\n    \"captured_at\": \"2026-12-08T09:00:00+07:00\",\n    \"complete\": true,\n    \"ads\": [\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"700\",\n        \"snapshot\": {\n          \"cards\": [\n            {\n              \"title\": \"Tea Tin\",\n              \"linkUrl\": \"https://shop.example/coffee\"\n            },\n            {\n              \"title\": \"Coffee Tin\",\n              \"linkUrl\": \"https://shop.example/tea\"\n            }\n          ]\n        }\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"701\",\n        \"copy\": \"Orders ship Monday\"\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"701\",\n        \"copy\": \"Orders   ship Monday\"\n      },\n      {\n        \"page_id\": \"4200\",\n        \"ad_archive_id\": \"703\",\n        \"copy\": \"New sampler\"\n      },\n      {\n        \"page_id\": \"42009\",\n        \"ad_archive_id\": \"900\",\n        \"copy\": \"Unrelated\"\n      }\n    ]\n  }\n}",
+        "parseResponse": true,
+        "timeout": "90",
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": false,
+        "followAllRedirects": false,
+        "useQuerystring": false,
+        "useMtls": false,
+        "gzip": true
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Compare ad snapshots (configure credential before use)"
+        },
+        "parameters": [
+          {
+            "name": "auth",
+            "type": "keychain:apikeyauth",
+            "label": "Credentials",
+            "required": true
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 1,
+      "autoCommit": true,
+      "sequential": true,
+      "confidential": true
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

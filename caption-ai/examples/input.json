@@ -1,0 +1,10 @@
+{
+  "data_authorized": true,
+  "format": "vtt",
+  "language": "en",
+  "captions": "WEBVTT\n\n00:00:02.000 --> 00:00:05.000\n<v Mira>Which label stays with a returned parcel?</v>\n\n00:00:04.000 --> 00:00:07.000\n<v Ren>Keep the original blue dispatch label.</v>\n\n00:00:04.000 --> 00:00:07.000\n<v Ren>Keep the original blue dispatch label.</v>\n\n00:00:12.000 --> 00:00:15.000\n<v Mira>Scan the label before moving the parcel to bay seven.</v>\n",
+  "chunk_chars": 220,
+  "split_gap_ms": 5000,
+  "include_exports": false,
+  "dataset_mode": "full"
+}

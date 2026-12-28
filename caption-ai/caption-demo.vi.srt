@@ -1,0 +1,24 @@
+1
+00:00:00,000 --> 00:00:05,999
+Phụ đề nào chứng minh câu trả lời?
+Ví dụ minh họa dùng nội dung tự viết.
+
+2
+00:00:06,000 --> 00:00:11,999
+Bốn câu đầu vào, một câu trùng chính xác.
+Hai người nói chồng nhau vẫn được giữ lại.
+
+3
+00:00:12,000 --> 00:00:17,999
+Từ giây 7 đến giây 12 không có phụ đề.
+Khoảng trống không có nghĩa là âm thanh im lặng.
+
+4
+00:00:18,000 --> 00:00:23,999
+Ren nói “Giữ nhãn gửi hàng màu xanh ban đầu”
+ở giây 4–7, trong đoạn truy xuất dài từ giây 2–7.
+
+5
+00:00:24,000 --> 00:00:30,000
+Xem mẫu trước, không cần chạy.
+Phí lượt chạy thành công: 0,0005 USD + phí nền tảng Apify.

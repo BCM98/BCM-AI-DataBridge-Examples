@@ -1,0 +1,95 @@
+{
+  "name": "BCM | Subtitles to cited chunks (manual setup)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "apify:runActorNew",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "mapper": {
+        "actor_search_type": "store",
+        "actorId": "nefBoiD3NrjlRae22",
+        "inputBodynefBoiD3NrjlRae22": "{\n  \"data_authorized\": true,\n  \"format\": \"vtt\",\n  \"language\": \"en\",\n  \"captions\": \"WEBVTT\\n\\n00:00:02.000 --> 00:00:05.000\\n<v Mira>Which label stays with a returned parcel?</v>\\n\\n00:00:04.000 --> 00:00:07.000\\n<v Ren>Keep the original blue dispatch label.</v>\\n\\n00:00:04.000 --> 00:00:07.000\\n<v Ren>Keep the original blue dispatch label.</v>\\n\\n00:00:12.000 --> 00:00:15.000\\n<v Mira>Scan the label before moving the parcel to bay seven.</v>\\n\",\n  \"chunk_chars\": 220,\n  \"split_gap_ms\": 5000,\n  \"include_exports\": false,\n  \"dataset_mode\": \"full\"\n}",
+        "runSync": true,
+        "build": "0.6.1",
+        "timeout": "60",
+        "memory": 256,
+        "maxTotalChargeUsd": "0.10"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0,
+          "name": "Run authorized caption sample"
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:apify2,apify",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "module": "apify:fetchDatasetItems",
+      "version": 1,
+      "parameters": {
+        "__IMTCONN__": null
+      },
+      "filter": {
+        "name": "Read only this completed run",
+        "conditions": [
+          [
+            {
+              "a": "{{1.status}}",
+              "b": "SUCCEEDED",
+              "o": "text:equal"
+            }
+          ]
+        ]
+      },
+      "mapper": {
+        "datasetId": "{{1.defaultDatasetId}}",
+        "type": "clean",
+        "format": "json",
+        "limit": "200",
+        "offset": "0"
+      },
+      "metadata": {
+        "designer": {
+          "x": 320,
+          "y": 0,
+          "name": "Read this run’s output"
+        },
+        "parameters": [
+          {
+            "name": "__IMTCONN__",
+            "type": "account:apify2,apify",
+            "label": "Connection",
+            "required": true
+          }
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 1,
+      "autoCommit": true,
+      "sequential": true,
+      "confidential": true,
+      "dlq": false
+    },
+    "designer": {
+      "orphans": []
+    }
+  }
+}

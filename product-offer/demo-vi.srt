@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:05,999
+Cùng một mã cà phê: 100.000đ xuống 85.000đ.
+Giá trên hai bản chụp giảm 15%, không phải giá đã thanh toán.
+
+2
+00:00:06,000 --> 00:00:11,999
+Shop khai giá vốn 70.000đ, phí cố định 1.000đ,
+phí theo doanh thu 5% và biên đóng góp mục tiêu 15%.
+
+3
+00:00:12,000 --> 00:00:17,999
+Mức sàn làm tròn: 89.000đ. Còn 13.550đ
+trước chi phí khác. Không tự đổi giá trong shop.
+
+4
+00:00:18,000 --> 00:00:24,000
+Đọc bản mẫu miễn phí. Chạy thật trên Apify:
+0,001 USD/lần thành công cộng phí nền tảng.
